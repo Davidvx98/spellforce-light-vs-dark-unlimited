@@ -17,7 +17,7 @@ def unidad(i, n, sitio, tipo=1):
     return cpu.Unidad(f'{i},{n},{tipo},1,{x},{y},216,15,1,0,0,0')
 
 
-OESTE, ESTE = sorted(i + len(cpu.trozos(cpu.MAPA)[29])//16 + 1 for i, q in enumerate(struct.iter_unpack('<3H3x', cpu.trozos(cpu.MAPA)[30])) if q[2] == 777)      # los numeros de los dos monumentos de heroe dependen del mapa
+OESTE, ESTE = sorted(i + cpu.primer_puesto(cpu.trozos(cpu.MAPA)) for i, q in enumerate(struct.iter_unpack('<3H3x', cpu.trozos(cpu.MAPA)[30])) if q[2] == 777)      # los numeros de los dos monumentos de heroe dependen del mapa
 
 class PruebaCPU(unittest.TestCase):
     def setUp(self):

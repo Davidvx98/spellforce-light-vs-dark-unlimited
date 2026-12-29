@@ -115,6 +115,8 @@ def donde_menu(): return int(re.search(r'PTR \S+ (\w+)', pregunta('print("PTR " 
 
 trozos, DATOS, MAPA = A.trozos, A.DATOS, COPIA/'map/lan/Luz_contra_Oscuridad.map'      # el mapa sin campamentos; en los demas todo lo que se lee de aqui es igual
 
+def primer_puesto(mapa): return len(mapa[29])//16 + len(mapa.get(35, b''))//8 + 1      # el juego numera los objetos, luego el portal de salida y luego monumentos y piedras. Con un numero equivocado se cierra
+
 @functools.lru_cache(None)
 def muros(): return {(x, y) for t, x, y in struct.iter_unpack('<B2H', trozos(MAPA).get(60, b'')[4:]) if t & 1}      # lo que tapan la muralla y las casas del fuerte
 def suelo_libre(x, y):
@@ -143,13 +145,14 @@ class Partida:
         s.j, s.heroes, s.unidades, s.menu, s.aviso, s.avisar, s.ficha, s.fantasma = j, {}, {}, None, None, print, {}, {}
         s.tipos, s.razas, s.pueblos = {}, {}, {}      # {id global: tipo de avatar}, {jugador: de que raza es su base}, por el puesto donde sale, y {jugador: su raza} si no es la de la base, tras una conquista
         mapa = trozos(MAPA)
-        n = len(mapa[29]) // 16 + 1
+        n = primer_puesto(mapa)
         sitios = list(struct.iter_unpack('<3H3x', mapa[30]))
         s.altares = {n+i: (x, y) for i, (x, y, t) in enumerate(sitios) if t == 777}
         s.bases = {r: (next((x, y) for x, y, t in sitios if t == datos['monumento']), datos['salida'])
                    for r, datos in RAZAS.items()}
         s.faccion = None               # la del centro, en campamentos.py
         s.solo = True                  # un solo PC. En red no se toca la memoria de la partida: se descuadraria
+    def saliendo(s): return bool(s.menu and s.j.u32(s.menu + 0x158))      # alguien ha dicho que si al portal de salida: el juego desmonta la partida, y mirarla o mandar algo lo cerraria
     remate, reparto, pausa = 0, -9, .4            # pausa: lo que descansa la CPU entre turno y turno, en segundos de verdad
     def pueblo(s, n): return s.pueblos.get(n) or s.razas[n]
     def id_global(s, n): return s.j.u32(s.jug + n*0x188 + 6)
@@ -203,7 +206,7 @@ class Partida:
         if not s.solo:
             for i in antes & s.vacias:
                 o.mandar(s.j, 0xfad, struct.pack('<H', i))
-                if i not in s.malas: s.avisar('Una torre se ha terminado con el avatar de su dueño muerto y ha salido defectuosa: la derribo para que no cierre el juego')
+                if i not in s.malas: s.avisar('Una torre se ha quedado sin tirador (su dueño ha muerto o ha salido de la partida): la derribo para que no cierre el juego')
             s.malas = antes & s.vacias
 
 # --- Las razas ---------------------------------------------------------------------------------------------------
@@ -303,7 +306,7 @@ class Cerebro:
             s.dice('he tomado mi monumento')
             return True
         if u and math.dist(u.sitio, junto) < 3:
-            n = len(trozos(MAPA)[29]) // 16 + 1; c30 = trozos(MAPA)[30]; puestos = {struct.unpack_from('<3h', c30, i): n + i//9 for i in range(0, len(c30), 9)}      # el juego numera primero los objetos y luego los puestos
+            n = primer_puesto(trozos(MAPA)); c30 = trozos(MAPA)[30]; puestos = {struct.unpack_from('<3h', c30, i): n + i//9 for i in range(0, len(c30), 9)}
             s.objeto, s.piedra = puestos[*s.base, s.monumento], puestos[*s.salida, 769]
             if s.cada('activar base', 2): tomar_monumento(s.j, s.jugador, s.objeto, s.raza)
         elif u and s.cada('andar', 4): andar(s.j, s.jugador, [s.heroe], *junto)
@@ -952,7 +955,7 @@ def jugar(partida, cerebros, seguir):
             c.mirar_vacio()
             c.p = partida.vistas[c.equipo]
     vistas = partida.vistas
-    while seguir():
+    while seguir() and not partida.saliendo():
         partida.mirar()
         equipo = partida.bandos
         equipo.update({c.jugador: c.equipo for c in cerebros if c.jugador})

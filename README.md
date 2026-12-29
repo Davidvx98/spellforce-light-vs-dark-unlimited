@@ -27,8 +27,9 @@ If you only want something quick to try, there is a [co-op edition on the Steam 
 ### What it has
 
 - **Computer players.** They gather, build, train troops, call heroes, defend their base and attack. Each of the four seats can be you, another person, the computer or nobody. You can even watch four computers play.
-- **A walled fort in the centre**, with the two hero monuments and 60 guards that attack everybody.
-- **Waves of attackers.** Four camps in the centre send troops against the bases until their huts are destroyed. You choose who lives there: Liannon soldiers, dragon hatchlings, ice elves, mercenaries, goblins, ogres, undead, demons or imperial elves.
+- **A walled fort in the centre**, with the two hero monuments and 80 guards that attack everybody.
+- **An exit portal** in the middle of the fort. Walk your hero into it to end the match, once you have won or whenever you want to leave (if you get past the guards). With friends, let them leave first: they go out one by one and you keep playing, but when the person who created the match leaves, it ends for everybody.
+- **Waves of attackers.** Four camps in the centre send troops against the bases until their huts are destroyed. They do not start until somebody activates the first monument; the computer does it at once, so with computer players they start with the match. You choose who lives there: Liannon soldiers, dragon hatchlings, ice elves, mercenaries, goblins, ogres, undead, demons or imperial elves.
 - **Conquests.** When a base loses its bindstone and its monument, it is destroyed and comes back with your race as a computer ally. You can tell it what to train, or to follow you.
 - **21 kinds of avatar**, with their own skills, spells and equipment. Chests give your avatar what suits it best.
 - Four towers around every monument, two lakes, herds to hunt, and a hidden boss on each side guarding the best chest.
@@ -55,6 +56,8 @@ If you only want something quick to try, there is a [co-op edition on the Steam 
 5. When it says "Done", you can play.
 
 The installer copies your game into the `juego_prueba` folder and changes only that copy. **Your Steam installation and your saved games are not touched.** If you move the folder later, run `INSTALAR.bat` again; it only takes a few seconds.
+
+**Updating:** download the ZIP again, extract it over the same folder and run `INSTALAR.bat` once more. Your friends need the new `mod\Luz_contra_Oscuridad` too: everybody must have the same version.
 
 ### How to play
 
@@ -141,8 +144,9 @@ Si solo quieres probar algo rápido, hay una [edición cooperativa en Steam Work
 ### Qué tiene
 
 - **Jugadores de la CPU.** Recogen, construyen, sacan tropas, llaman a sus héroes, defienden su base y atacan. Cada uno de los cuatro puestos puede ser tuyo, de otra persona, de la CPU o de nadie. También puedes ver jugar a cuatro máquinas.
-- **Un fuerte amurallado en el centro**, con los dos monumentos de héroe y 60 guardias que atacan a todos.
-- **Oleadas.** Cuatro campamentos del centro mandan tropas contra las bases hasta que se destruyen sus cabañas. Eliges quién vive en ellos: soldados de Liannon, crías de dragón, elfos de hielo, mercenarios, goblins, ogros, no muertos, demonios o elfos imperiales.
+- **Un fuerte amurallado en el centro**, con los dos monumentos de héroe y 80 guardias que atacan a todos.
+- **Un portal de salida** en medio del fuerte. Entra con tu héroe para terminar la partida, cuando hayas ganado o cuando quieras irte (si pasas a los guardias). Si juegas con amigos, que salgan ellos primero: se van de uno en uno y tú sigues jugando, pero cuando sale quien creó la partida se acaba para todos.
+- **Oleadas.** Cuatro campamentos del centro mandan tropas contra las bases hasta que se destruyen sus cabañas. No empiezan hasta que alguien activa el primer monumento; la CPU lo hace enseguida, así que con jugadores de la CPU empiezan con la partida. Eliges quién vive en ellos: soldados de Liannon, crías de dragón, elfos de hielo, mercenarios, goblins, ogros, no muertos, demonios o elfos imperiales.
 - **Conquistas.** Cuando una base pierde su piedra de vínculo y su monumento, se destruye y revive con tu raza, como aliada llevada por la CPU. Puedes pedirle unidades o que te siga.
 - **21 tipos de avatar**, con sus habilidades, hechizos y equipo. Los cofres le dan a tu avatar lo que mejor le va.
 - Cuatro torres alrededor de cada monumento, dos lagos, manadas para cazar y un jefe escondido a cada lado que guarda el mejor cofre.
@@ -166,6 +170,8 @@ Las imágenes están [más arriba](#what-it-has).
 5. Cuando ponga «Listo», ya puedes jugar.
 
 El instalador copia tu juego en la carpeta `juego_prueba` y solo cambia esa copia. **Tu instalación de Steam y tus partidas guardadas no se tocan.** Si luego mueves la carpeta, vuelve a pasar `INSTALAR.bat`: tarda unos segundos.
+
+**Para actualizar:** descarga otra vez el ZIP, descomprímelo encima de la misma carpeta y vuelve a pasar `INSTALAR.bat`. Tus amigos también necesitan la carpeta `mod\Luz_contra_Oscuridad` nueva: todos tienen que llevar la misma versión.
 
 ### Cómo se juega
 

@@ -39,6 +39,9 @@ class Motor:
         s.j = o.Juego(); o.instalar(s.j); o.ver(s.j); t = avatares.TIPOS[tipo or avatares.DE_LA_CPU['humano']]
         (COPIA / 'figure_template/FT_Avatar.des').write_bytes(avatares.plantilla(t, avatares.Equipo().ropa(t, avatares.NIVELES[0])))       # habilidades, hechizos y ropa basica de ese tipo
         if nueva: cpu.pregunta('AppMenu:LANConHostInit() AppMenu:LANConImportFigureTemplate("figure_template\\\\FT_Avatar.des")', espera=20)
+        # La consola crea la red sin la marca de cooperativo (la sala del juego si la pone), y sin ella el «Si» del portal de salida no hace nada en este PC
+        red = s.j.u32(s.j.u32(cpu.donde_menu() + 0x48) + 0x38)
+        if red: s.j.pon(red + 0x34, struct.pack('<I', 1))
         s.avisar('Partida creada. Si falta gente, que se una ahora.')
     def empezar(s, cpus, personas=1, velocidad=1, tipos={}):
         """Empieza, mira que puestos han ocupado las personas y mete a la CPU en los que le tocan y siguen libres."""
@@ -74,6 +77,7 @@ class Motor:
     def jugar(s, segundos=None):
         fin = time.time() + segundos if segundos else None
         cpu.jugar(s.partida, s.cerebros, lambda: not s.parar and (not fin or time.time() < fin))
+        if s.partida.saliendo(): s.avisar('Has salido por el portal: la partida ha terminado.')
         for c in s.cerebros:
             if hasattr(c, 'bienes'): c.resumen()
 

@@ -56,7 +56,8 @@ def huecos(texto):
     d = []; sin = re.sub(r'(?<!\w)\d+(?!\w)', lambda m: m[0] if int(m[0]) < 0x40000 else d.append(int(m[0])) or '@', texto)
     return hashlib.sha256(' '.join(sin.split()).encode()).hexdigest()[:16], d
 
-def instalar(j):
+def instalar(j, propio=True):
+    """propio=False: solo para mirar y mandar, sin tocar las reglas de victoria ni proteger de cierres. Es como lo juega quien no usa el programa: los mapas de Steam se prueban asi."""
     try:
         m = estado(j)['m']; puesto = True          # ya instalado: solo se renuevan los trozos
         if j.lee(j.va(0x758570), 1) != b'\xe9': raise OSError('otro juego con el mismo numero de proceso')      # Windows los repite: sin mirarlo, escribia donde ya no hay nada
@@ -196,9 +197,9 @@ def instalar(j):
     finally: N.NtResumeProcess(j.h)
     # La consola empieza las partidas como «juego libre» (cooperativo): gana quien no tiene enemigos neutrales, y aqui no hay.
     # Por eso salia «Has ganado» nada mas empezar. La marca se deja, porque sin ella el avatar pierde su equipo; se quita esa regla...
-    escribir_codigo(j, 0x5862b0, b'\xc3')
-    for a in (0x594636, 0x594722): escribir_codigo(j, a, b'\x31\xc0\x90\x90\x90')      # ...y la de equipos deja de preguntar si es cooperativo
-    if not puesto: sin_ceros(j, m + 0x700)
+    if propio: escribir_codigo(j, 0x5862b0, b'\xc3')
+    for a in (0x594636, 0x594722) if propio else (): escribir_codigo(j, a, b'\x31\xc0\x90\x90\x90')      # ...y la de equipos deja de preguntar si es cooperativo
+    if not puesto and propio: sin_ceros(j, m + 0x700)
     if not puesto: guardado(j).write_text(json.dumps({'pid': j.pid, 'm': m, 'visto': 0}))
     print('instalado en', j.pid)
 
