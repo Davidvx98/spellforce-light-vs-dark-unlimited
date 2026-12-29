@@ -1,0 +1,4 @@
+# Nada del juego se publica: la copia y las fichas de personaje las hace instalar.py en cada PC
+juego_prueba/
+personajes/
+__pycache__/
