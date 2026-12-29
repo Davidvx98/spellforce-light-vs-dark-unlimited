@@ -12,6 +12,8 @@
 
 Steam Workshop only accepts maps, scripts and data, not programs. The computer players of this mod are a program, so this version lives here and is installed by hand.
 
+If you only want something quick to try, there is a [co-op edition on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3865616099): two maps for 1 or 2 players, without this program.
+
 - [What it has](#what-it-has)
 - [Requirements](#requirements)
 - [Installation](#installation)
@@ -123,6 +125,8 @@ This is an unofficial mod made by a fan. It is not made, approved or supported b
 **La versión completa del mapa de 2 contra 2 «Light vs Dark» para SpellForce: Platinum Edition, con jugadores llevados por el ordenador.** Humanos y elfos contra orcos y elfos oscuros, alrededor de una ciudad amurallada. Recomendado para héroes de nivel 20 a 25. Es la versión «Deslimitada».
 
 Steam Workshop solo admite mapas, guiones y datos, no programas. Los jugadores de la CPU de este mod son un programa, así que esta versión está aquí y se instala a mano.
+
+Si solo quieres probar algo rápido, hay una [edición cooperativa en Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3865616099): dos mapas para 1 o 2 personas, sin este programa.
 
 - [Qué tiene](#qué-tiene)
 - [Qué necesitas](#qué-necesitas)
